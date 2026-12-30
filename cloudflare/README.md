@@ -26,3 +26,7 @@ From the repository root: `npx wrangler deploy --config cloudflare/wrangler.json
 
 ## Editorial routes
 Front page, section pages, article pages, search, briefing, standards, source page, RSS, health. The Worker is a public edition; it does not yet migrate the full Next.js studio/runtime or Khufu Studio's separate service.
+
+## Public source wire (no provider keys required)
+
+The hourly Worker cron additionally retrieves headline, publisher, publication date and original URL from public UN News Africa and African Development Bank RSS feeds. It filters stale/non-relevant headlines, deduplicates by source URL and persists the last successful snapshot in the `WIRE_CACHE` KV namespace. It stores no publisher article body or remote imagery and never publishes source-wire entries as original MARS reporting. The source wire is also refreshed on demand when the cached snapshot is old; it retains a last successful snapshot during a temporary provider failure with a visible stale indicator. Source feeds and health are exposed at /wire, /health and /newsroom-status. The private intake flags remain intentionally disabled until the database and provider credentials are restored. The Khuffu Studio repository has a read-only MARS workspace at /studio/mars; it depends on Studio's own control-plane deployment.

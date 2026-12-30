@@ -11,5 +11,11 @@
       "0 * * * *"
     ]
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "kv_namespaces": [
+    {
+      "binding": "WIRE_CACHE",
+      "id": "124271dbf40744c597004ee7b647fea7"
+    }
+  ]
 }
